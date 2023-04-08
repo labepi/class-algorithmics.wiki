@@ -39,6 +39,9 @@ int main(int argc, char **argv)
 ```
 
 ```c
+#include <stdio.h>
+#include <time.h>
+
 int search(int *v, unsigned int n, int k)
 {
     while (n-- > 0)
@@ -51,7 +54,25 @@ int search(int *v, unsigned int n, int k)
 
 int main(int argc, char **argv)
 {
-    for ()
+    struct timespec a, b;
+    unsigned int t;
+    
+    unsigned int n = 10000;
+    int i, v[n];
+
+    for (i = 0; i < n; i++)
+    {
+        v[i] = i;
+    }
+
+    clock_gettime(CLOCK_MONOTONIC, &b);
+    search(v, n, -1);
+    clock_gettime(CLOCK_MONOTONIC, &a);
+
+    t = (a.tv_sec * 1e9 + a.tv_nsec) - (b.tv_sec * 1e9 + b.tv_nsec);
+
+    printf("%u\n", t);
+
     return 0;
 }
 ```
@@ -67,12 +88,38 @@ if __name__ == "__main__":
     time.sleep(1)
     a = time.time_ns()
 
-    print(a - b)
+    t = a - b
+
+    print(t)
+```
+
+```python
+import time
+
+def search(v, k):
+    n = len(v)
+    while (n > 0):
+        n = n - 1
+        if v[n] == k:
+            return n
+    return -1
+
+if __name__ == "__main__":
+    v = list(range(1000))
+
+    b = time.time_ns()
+    search(v, -1)
+    a = time.time_ns()
+
+    t = a - b
+
+    print(t)
 ```
 
 ## Java
 
 ```java
+import java.lang.System;
 import java.lang.Thread;
 
 public class Measure
@@ -81,14 +128,54 @@ public class Measure
     {
         long a, b, t;
 
-        b = System.nanoTime();
+        b = java.lang.System.nanoTime();
         java.lang.Thread.sleep(1000);
-        a = System.nanoTime();
+        a = java.lang.System.nanoTime();
 
         t = (a - b);
 
-        System.out.println(t);
+        java.lang.System.out.println(t);
     }
 }
+```
 
+
+```java
+import java.lang.System;
+
+public class Measure
+{
+    public static int search(int[] v, int k)
+    {
+        int i;
+
+        for (i = 0; i < v.length; i++)
+        {
+            if (v[i] == k)
+                return i;
+        }
+
+        return -1;
+    }
+
+    public static void main(String[] args) throws InterruptedException 
+    {
+        long a, b, t;
+        int[] v = new int[10000];
+        int i;
+
+        for (i = 0; i < v.length; i++)
+        {
+            v[i] = i;
+        }
+
+        b = java.lang.System.nanoTime();
+        search(v, -1);
+        a = java.lang.System.nanoTime();
+
+        t = (a - b);
+
+        java.lang.System.out.println(t);
+    }
+}
 ```
