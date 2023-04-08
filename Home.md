@@ -1,35 +1,36 @@
 # Performance Measure
 
+## C
+
 ```c
 SYNOPSIS
-       #include <sys/time.h>
+       #include <time.h>
 
-       int gettimeofday(struct timeval *tv, struct timezone *tz);
+       int clock_gettime(clockid_t clockid, struct timespec *tp);
 ```
 
 ```c
-struct timeval
-{
-    time_t      tv_sec;     /* seconds */
-    suseconds_t tv_usec;    /* microseconds */
+struct timespec {
+    time_t   tv_sec;        /* seconds */
+    long     tv_nsec;       /* nanoseconds */
 };
 ```
 
 ```c
 #include <stdio.h>
-#include <sys/time.h>
+#include <time.h>
 #include <unistd.h>
 
 int main(int argc, char **argv)
 {
-    struct timeval a, b;
+    struct timespec a, b;
     unsigned int t;
 
-    gettimeofday(&b, NULL);
+    clock_gettime(CLOCK_MONOTONIC, &b);
     sleep(1);
-    gettimeofday(&a, NULL);
+    clock_gettime(CLOCK_MONOTONIC, &a);
 
-    t = (a.tv_sec * 1e6 + a.tv_usec) - (b.tv_sec * 1e6 + b.tv_usec);
+    t = (a.tv_sec * 1e9 + a.tv_nsec) - (b.tv_sec * 1e9 + b.tv_nsec);
 
     printf("%u\n", t);
 
@@ -52,5 +53,39 @@ int main(int argc, char **argv)
 {
     for ()
     return 0;
+}
+```
+
+## Python
+
+```python
+```
+
+## Java
+
+```java
+import java.lang.Thread;
+
+public class Time
+{
+    public static void main(String[] args)
+    {
+        long a, b, t;
+
+        b = System.nanoTime();
+        try 
+        {
+            java.lang.Thread.sleep(1000);
+        } 
+        catch(InterruptedException e)
+        {
+            System.out.println(e);
+        }
+        a = System.nanoTime();
+
+        t = (a - b) / 1000;
+
+        System.out.println(t);
+    }
 }
 ```
