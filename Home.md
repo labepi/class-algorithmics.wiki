@@ -77,19 +77,12 @@ import java.lang.Thread;
 
 public class Measure
 {
-    public static void main(String[] args)
+    public static void main(String[] args) throws InterruptedException 
     {
         long a, b, t;
 
         b = System.nanoTime();
-        try 
-        {
-            java.lang.Thread.sleep(1000);
-        } 
-        catch(InterruptedException e)
-        {
-            System.out.println(e);
-        }
+        java.lang.Thread.sleep(1000);
         a = System.nanoTime();
 
         t = (a - b);
@@ -97,4 +90,5 @@ public class Measure
         System.out.println(t);
     }
 }
+
 ```
