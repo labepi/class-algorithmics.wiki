@@ -147,12 +147,12 @@ public class Measure
 {
     public static int search(int[] v, int k)
     {
-        int i;
+        int n = v.length;
 
-        for (i = 0; i < v.length; i++)
+        while (n-- > 0)
         {
-            if (v[i] == k)
-                return i;
+            if (v[n] == k)
+                return n;
         }
 
         return -1;
