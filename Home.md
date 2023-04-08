@@ -92,7 +92,7 @@ public class Measure
         }
         a = System.nanoTime();
 
-        t = (a - b) / 1000;
+        t = (a - b);
 
         System.out.println(t);
     }
