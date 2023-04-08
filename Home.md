@@ -59,6 +59,15 @@ int main(int argc, char **argv)
 ## Python
 
 ```python
+import time
+
+if __name__ == "__main__":
+
+    b = time.time_ns()
+    time.sleep(1)
+    a = time.time_ns()
+
+    print(a - b)
 ```
 
 ## Java
@@ -66,7 +75,7 @@ int main(int argc, char **argv)
 ```java
 import java.lang.Thread;
 
-public class Time
+public class Measure
 {
     public static void main(String[] args)
     {
