@@ -182,4 +182,4 @@ public class Measure
 
 ## Comparação
 
-![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/plot-lang.png)
+![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/plot.svg)
