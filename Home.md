@@ -180,6 +180,60 @@ public class Measure
 }
 ```
 
+## Rust
+
+```rust
+use std::{thread, time};
+
+fn main()
+{
+    let duration = time::Duration::from_secs(1);
+
+    let now = time::Instant::now();
+    thread::sleep(duration);
+    let measure = now.elapsed();
+
+    println!("{}", measure.as_nanos());
+}
+```
+
+```rust
+use std::time;
+
+fn search(v: &mut [i32], k: i32) -> i32
+{
+    let mut n = v.len();
+    while n > 0
+    {
+        n = n - 1;
+
+        if v[n] == k
+        {
+            return n as i32;
+        }
+    }
+
+    return -1;
+}
+
+fn main()
+{
+    const N: usize = 10000;
+    let mut v: [i32; N] = [0; N];
+
+    for i in 0..(N - 1)
+    {
+        v[i] = i as i32;
+    }
+
+    let now = time::Instant::now();
+    search(&mut v, -1);
+    let measure = now.elapsed();
+
+    println!("{}", measure.as_nanos());
+}
+```
+
 ## Comparação
 
 ![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/plot.svg)
