@@ -39,9 +39,6 @@ int main(int argc, char **argv)
 ```
 
 ```c
-#include <stdio.h>
-#include <time.h>
-
 int search(int *v, unsigned int n, int k)
 {
     while (n-- > 0)
@@ -50,30 +47,6 @@ int search(int *v, unsigned int n, int k)
             return n;
     }
     return -1;
-}
-
-int main(int argc, char **argv)
-{
-    struct timespec a, b;
-    unsigned int t;
-    
-    unsigned int n = 10000;
-    int i, v[n];
-
-    for (i = 0; i < n; i++)
-    {
-        v[i] = i;
-    }
-
-    clock_gettime(CLOCK_MONOTONIC, &b);
-    search(v, n, -1);
-    clock_gettime(CLOCK_MONOTONIC, &a);
-
-    t = (a.tv_sec * 1e9 + a.tv_nsec) - (b.tv_sec * 1e9 + b.tv_nsec);
-
-    printf("%u\n", t);
-
-    return 0;
 }
 ```
 
@@ -94,8 +67,6 @@ if __name__ == "__main__":
 ```
 
 ```python
-import time
-
 def search(v, k):
     n = len(v)
     while (n > 0):
@@ -103,17 +74,6 @@ def search(v, k):
         if v[n] == k:
             return n
     return -1
-
-if __name__ == "__main__":
-    v = list(range(1000))
-
-    b = time.time_ns()
-    search(v, -1)
-    a = time.time_ns()
-
-    t = a - b
-
-    print(t)
 ```
 
 ## Java
@@ -141,41 +101,19 @@ public class Measure
 
 
 ```java
-import java.lang.System;
-
 public class Measure
 {
-    public static int search(int[] v, int k)
+    public static int search(ArrayList<Integer> v, int k)
     {
-        int n = v.length;
+        int n = v.size();
 
         while (n-- > 0)
         {
-            if (v[n] == k)
+            if (v.get(n) == k)
                 return n;
         }
 
         return -1;
-    }
-
-    public static void main(String[] args) throws InterruptedException 
-    {
-        long a, b, t;
-        int[] v = new int[10000];
-        int i;
-
-        for (i = 0; i < v.length; i++)
-        {
-            v[i] = i;
-        }
-
-        b = java.lang.System.nanoTime();
-        search(v, -1);
-        a = java.lang.System.nanoTime();
-
-        t = (a - b);
-
-        java.lang.System.out.println(t);
     }
 }
 ```
@@ -198,11 +136,10 @@ fn main()
 ```
 
 ```rust
-use std::time;
-
-fn search(v: &mut [i32], k: i32) -> i32
+fn search(v: &mut Vec<i32>, k: i32) -> i32
 {
     let mut n = v.len();
+
     while n > 0
     {
         n = n - 1;
@@ -214,23 +151,6 @@ fn search(v: &mut [i32], k: i32) -> i32
     }
 
     return -1;
-}
-
-fn main()
-{
-    const N: usize = 10000;
-    let mut v: [i32; N] = [0; N];
-
-    for i in 0..(N - 1)
-    {
-        v[i] = i as i32;
-    }
-
-    let now = time::Instant::now();
-    search(&mut v, -1);
-    let measure = now.elapsed();
-
-    println!("{}", measure.as_nanos());
 }
 ```
 
