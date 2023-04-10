@@ -236,4 +236,4 @@ fn main()
 
 ## Comparação
 
-![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/plot.svg)
+![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot.svg)
