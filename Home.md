@@ -50,32 +50,6 @@ int search(int *v, unsigned int n, int k)
 }
 ```
 
-## Python
-
-```python
-import time
-
-if __name__ == "__main__":
-
-    b = time.time_ns()
-    time.sleep(1)
-    a = time.time_ns()
-
-    t = a - b
-
-    print(t)
-```
-
-```python
-def search(v, k):
-    n = len(v)
-    while (n > 0):
-        n = n - 1
-        if v[n] == k:
-            return n
-    return -1
-```
-
 ## Java
 
 ```java
@@ -116,6 +90,32 @@ public class Measure
         return -1;
     }
 }
+```
+
+## Python
+
+```python
+import time
+
+if __name__ == "__main__":
+
+    b = time.time_ns()
+    time.sleep(1)
+    a = time.time_ns()
+
+    t = a - b
+
+    print(t)
+```
+
+```python
+def search(v, k):
+    n = len(v)
+    while (n > 0):
+        n = n - 1
+        if v[n] == k:
+            return n
+    return -1
 ```
 
 ## Rust
