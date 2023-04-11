@@ -18,9 +18,16 @@ algorithm search(V, k)
 4.  return 0
 ```
 
-Caso o elemento $k$ não esteja no conjunto $V$, o tempo de execução desse algoritmo depende apenas da quantidade de elementos em $V$, uma vez que o laço de repetição da linha `1` irá iterar sobre todos os elementos de $V$.
-Considerando $n=\|V\|$ , e que o custo de execução em segundos da linha $i$ é dados por $c_i$, temos que o tempo de execução do algoritmo nesse caso pode ser representado pela equação
+Caso o elemento $k$ não esteja no conjunto $V$, o tempo de execução desse algoritmo depende apenas da quantidade de elementos em $V$, uma vez que o laço de repetição da linha 1 irá iterar sobre todos os elementos de $V$.
+Considerando $n=\|V\|$ , e que o custo de execução em segundos da linha $i$ é dados por $c_i$, tem-se que o tempo de execução do algoritmo nesse caso pode ser representado pela equação
 $$T(n)=(n+1)c_1 + n c_2 + c_4\text{ .}$$
+
+> **NOTA** - É um erro comum achar que a linha 1 executa apenas $n$ vezes. Como o laço de repetição precisa de uma condição de parada, o valor de $i$ chega até $\|V\| + 1$ e, nesse caso, o laço verifica que a condição de continuidade não é mais satisfeita e o algoritmo segue sua execução para a linha 4.
+
+É possível reorganizar os termos da equação de forma a chegar na equação
+$$T(n)=na+b \text{ ,}$$
+onde a constante $a=c_1+c_2$ e a constante $b=c_1+c_4$.
+Nesse documento, é descrito como é possível verificar esse resultado a partir da implementação desse algoritmo em quatro em linguagens de programação distintas.
 
 ## C
 
