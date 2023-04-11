@@ -1,5 +1,27 @@
 # Performance Measure
 
+[Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth), em seu livro
+[The Art of Computer Programming](https://en.wikipedia.org/wiki/The_Art_of_Computer_Programming),
+define como uma das propriedades básicas de algoritmos a finitude (*finiteness*).
+Um algoritmo possui essa propriedade se as regras aplicadas por ele concluem em um período de tempo razoável.
+Como quantificar o que é razoável ou não depende do problema o qual o algoritmo tenta resolver e do quão rápidos são os algoritmos já conhecidos que resolvem esse problema.
+
+O desempenho de algoritmos quanto a finitude pode ser representado por equações que representam seu tempo de execução.
+Por exemplo, dado o problema de busca por um elemento $k$ em um dado conjunto $V$, sabe-se que o algoritmo que tem como princípio comparar $k$ com todos os elementos de $V$ possui tempo de execução proporcional à $\|V\|$ (cardinalidade de $V$).
+Considere o seguinte algoritmo.
+
+```
+algorithm search(V, k)
+1.  for i from 1 to |V| do
+2.      if V(i) = k then
+3.          return i
+4.  return 0
+```
+
+Caso o elemento $k$ não esteja no conjunto $V$, o tempo de execução desse algoritmo depende apenas da quantidade de elementos em $V$, uma vez que o laço de repetição da linha `1` irá iterar sobre todos os elementos de $V$.
+Considerando $n=\|V\|$ , e que o custo de execução em segundos da linha $i$ é dados por $c_i$, temos que o tempo de execução do algoritmo nesse caso pode ser representado pela equação
+$$T(n)=(n+1)c_1 + n c_2 + c_4\text{ .}$$
+
 ## C
 
 ```c
