@@ -184,7 +184,7 @@ fn search(v: &mut Vec<i32>, k: i32) -> i32
 }
 ```
 
-## Comparação
+# Comparação
 
 ![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot.svg)
 
