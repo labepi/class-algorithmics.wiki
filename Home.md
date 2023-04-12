@@ -26,7 +26,7 @@ onde o $w$ em $T_w(n)$ indica que o tempo é o de pior caso (do inglês, *worst*
 > **NOTA** - É um erro comum achar que a linha 2 executa apenas $n$ vezes. Como o laço de repetição precisa de uma condição de parada, o valor de $i$ chega até $\|V\| + 1$ e, nesse caso, o laço verifica que a condição de continuidade não é mais satisfeita e o algoritmo segue sua execução para a linha 5.
 
 É possível reorganizar os termos da equação de forma a chegar na equação
-$$T(n)=na+b \text{ ,}$$
+$$T_w(n)=na+b \text{ ,}$$
 onde a constante $a=c_2+c_3$ e a constante $b=c_1+c_2+c_5$.
 Nesse documento, é descrito como é possível verificar esse resultado a partir da implementação desse algoritmo em quatro em linguagens de programação distintas.
 
