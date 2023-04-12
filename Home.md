@@ -10,23 +10,24 @@ O desempenho de algoritmos quanto a finitude pode ser representado por equaçõe
 Por exemplo, dado o problema de busca por um elemento $k$ em um dado conjunto $V$, sabe-se que o algoritmo que tem como princípio comparar $k$ com todos os elementos de $V$ possui tempo de execução proporcional à $\|V\|$ (cardinalidade de $V$).
 Considere o seguinte algoritmo.
 
-```
-algorithm search(V, k)
-1.  for i from 1 to |V| do
-2.      if V(i) = k then
-3.          return i
-4.  return 0
-```
+`  `$\text{algorithm search}(V, k)$  
+`1.`$\qquad n \leftarrow \|V\|$  
+`2.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
+`3.`$\qquad|\qquad \text{if } V[i] = k \text{ then}$  
+`4.`$\qquad|\qquad|\qquad \text{return } i$  
+`5.`$\qquad \text{return } 0$
 
-Caso o elemento $k$ não esteja no conjunto $V$, o tempo de execução desse algoritmo depende apenas da quantidade de elementos em $V$, uma vez que o laço de repetição da linha 1 irá iterar sobre todos os elementos de $V$.
+Caso o elemento $k$ não esteja no conjunto $V$, tem-se que o laço de repetição não irá terminar prematuramente com um retorno na linha 4.
+Nesse cenário, denominado pior caso, o tempo de execução desse algoritmo depende apenas da quantidade de elementos em $V$, uma vez que o laço de repetição da linha 2 irá iterar sobre todos os elementos de $V$.
 Considerando $n=\|V\|$ , e que o custo de execução em segundos da linha $i$ é dados por $c_i$, tem-se que o tempo de execução do algoritmo nesse caso pode ser representado pela equação
-$$T(n)=(n+1)c_1 + n c_2 + c_4\text{ .}$$
+$$T_w(n)=c_1 + (n+1)c_2 + n c_3 + c_5\text{ ,}$$
+onde o $w$ em $T_w(n)$ indica que o tempo é o de pior caso (do inglês, *worst*).
 
-> **NOTA** - É um erro comum achar que a linha 1 executa apenas $n$ vezes. Como o laço de repetição precisa de uma condição de parada, o valor de $i$ chega até $\|V\| + 1$ e, nesse caso, o laço verifica que a condição de continuidade não é mais satisfeita e o algoritmo segue sua execução para a linha 4.
+> **NOTA** - É um erro comum achar que a linha 2 executa apenas $n$ vezes. Como o laço de repetição precisa de uma condição de parada, o valor de $i$ chega até $\|V\| + 1$ e, nesse caso, o laço verifica que a condição de continuidade não é mais satisfeita e o algoritmo segue sua execução para a linha 5.
 
 É possível reorganizar os termos da equação de forma a chegar na equação
 $$T(n)=na+b \text{ ,}$$
-onde a constante $a=c_1+c_2$ e a constante $b=c_1+c_4$.
+onde a constante $a=c_2+c_3$ e a constante $b=c_1+c_2+c_5$.
 Nesse documento, é descrito como é possível verificar esse resultado a partir da implementação desse algoritmo em quatro em linguagens de programação distintas.
 
 ## C
@@ -186,3 +187,7 @@ fn search(v: &mut Vec<i32>, k: i32) -> i32
 ## Comparação
 
 ![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot.svg)
+
+# References
+
+[1] Donald Knuth. [The Art of Computer Programming](https://en.wikipedia.org/wiki/The_Art_of_Computer_Programming).
