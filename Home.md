@@ -104,6 +104,7 @@ term@alg$ for i in {1..5}; do ./Measure; done
 ```
 
 Nesse comando tem-se 5 (cinco) execuções sucessivas do programa compilado `Measure` e, em todas, o valor estimado de tempo de execução da chamada `sleep(1)` foi um pouco diferente.
+Considerando agora o algoritmo de busca descrito no início do documento, tem-se a seguinte função.
 
 ```c
 int search(int *v, unsigned int n, int k)
@@ -116,6 +117,10 @@ int search(int *v, unsigned int n, int k)
     return -1;
 }
 ```
+
+Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `sleep(1)` na função principal `main()` pela chamada `search(v, n, k)`, onde a variável `k` representa um valor que não está contido no vetor `v` de tamanho `n`.
+
+![Busca em C.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-c.svg)
 
 ## Java
 
