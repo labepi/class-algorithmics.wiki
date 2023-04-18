@@ -80,6 +80,30 @@ int main(int argc, char **argv)
 ```
 > **NOTA** - Estilo de codificação ou escrita em uma determinada linguagem é uma questão subjetiva, mas é interessante verificar o que os maiores grupos de desenvolvimento de *software* têm a oferecer sobre o assunto. Nesse sentido, destacam-se o [Linux Kernel Coding Style](https://www.kernel.org/doc/html/v4.10/process/coding-style.html) e o [GNU Coding Standards](https://www.gnu.org/prep/standards/standards.html).
 
+Nesse código, a marcação do relógio é guardada logo antes e logo após a chamada da função `sleep(1)`.
+Realizando os cálculos necessários para tornar compatível as operações entre as duas grandezas sendo utilizadas (um segundo é igual a $10^9$ nanossegundos), é possível estimar quanto tempo se passou entre as duas chamadas da função `clock_gettime()`.
+Ao se compilar e executar o programa acima é possível verificar que a saída do programa apresenta o valor `1000145992`.
+
+```console
+term@alg$ gcc -Wall Measure.c -o Measure
+term@alg$ ./Measure 
+1000145992
+```
+
+Esse valor representa um pouco mais de um segundo, especificamente 1 segundo, 145 microssegundos e 992 nanossegundos.
+É importante verificar que mesmo realizando a mesma chamada `sleep(1)`, esse tempo varia pois, durante a execução, o sistema operacional orquestra vários processos no compartilhamento dos recursos computacionais.
+Por exemplo, considere o comando abaixo.
+
+```console
+term@alg$ for i in {1..5}; do ./Measure; done
+1000136366
+1000161522
+1000144411
+1000143473
+1000094428
+```
+
+Nesse comando tem-se 5 (cinco) execuções sucessivas do programa compilado `Measure` e, em todas, o valor estimado de tempo de execução da chamada `sleep(1)` foi um pouco diferente.
 
 ```c
 int search(int *v, unsigned int n, int k)
