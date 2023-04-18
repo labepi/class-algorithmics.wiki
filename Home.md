@@ -55,6 +55,7 @@ struct timespec {
 ```
 
 Nessa estrutura são definidos dois campos: `time_t tv_sec` que armazena o tempo do relógio em segundos; e `long tv_nsec` que armazena a quantidade de nanossegundos passados desde o último segundo.
+No código escrito em linguagem C abaixo é possível verificar a precisão do relógio utilizando-o para medir o tempo de execução da chamada `sleep(1)`.
 
 ```c
 #include <stdio.h>
@@ -77,6 +78,8 @@ int main(int argc, char **argv)
     return 0;
 }
 ```
+> **NOTA** - Estilo de codificação ou escrita em uma determinada linguagem é uma questão subjetiva, mas é interessante verificar o que os maiores grupos de desenvolvimento de *software* têm a oferecer sobre o assunto. Nesse sentido, destacam-se o [Linux Kernel Coding Style](https://www.kernel.org/doc/html/v4.10/process/coding-style.html) e o [GNU Coding Standards](https://www.gnu.org/prep/standards/standards.html).
+
 
 ```c
 int search(int *v, unsigned int n, int k)
