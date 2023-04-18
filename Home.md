@@ -122,6 +122,8 @@ Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `sleep(1)` n
 
 ![Busca em C.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-c.svg)
 
+O gráfico acima foi gerado com base no arquivo [Measure.c](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.c).
+
 ## Java
 
 ```java
