@@ -32,6 +32,9 @@ Nesse documento, é descrito como é possível verificar esse resultado a partir
 
 ## C
 
+Na linguagem C, uma das funções que podem ser utilizadas é a `clock_gettime()`.
+Uma consulta ao manual da função (`man clock_gettime`) apresenta a seguinte descrição.
+
 ```c
 SYNOPSIS
        #include <time.h>
@@ -39,12 +42,19 @@ SYNOPSIS
        int clock_gettime(clockid_t clockid, struct timespec *tp);
 ```
 
+A função `clock_gettime()` possui como descrição retornar o tempo do relógio especificado pelo primeiro parâmetro `clockid`.
+Um dos possíveis relógios adequados para estimar o tempo de execução de uma função é aquele representado pela definição `CLOCK_MONOTONIC`.
+O valor obtido é efeito colateral da função por meio da estrutura `struct timespec` passada como segundo parâmetro.
+Considere abaixo a definição dessa estrutura.
+
 ```c
 struct timespec {
     time_t   tv_sec;        /* seconds */
     long     tv_nsec;       /* nanoseconds */
 };
 ```
+
+Nessa estrutura são definidos dois campos: `time_t tv_sec` que armazena o tempo do relógio em segundos; e `long tv_nsec` que armazena a quantidade de nanossegundos passados desde o último segundo.
 
 ```c
 #include <stdio.h>
