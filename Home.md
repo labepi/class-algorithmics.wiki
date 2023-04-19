@@ -32,7 +32,7 @@ Nesse documento, é descrito como é possível verificar esse resultado a partir
 
 ## C
 
-Na linguagem C, uma das funções que podem ser utilizadas é a `clock_gettime()`.
+Na linguagem C, uma das funções que podem ser utilizadas para estimar o tempo de execução de um trecho de código é a `clock_gettime()`.
 Uma consulta ao manual da função (`man clock_gettime`) apresenta a seguinte descrição.
 
 ```c
@@ -194,6 +194,9 @@ A opção `with` complementada com `linespoints` define que cada ponto $(x,y)$ t
 
 ## Java
 
+Na linguagem Java, uma das funções que podem ser utilizadas para estimar o tempo de execução de um trecho de código é a [`java.lang.System.nanoTime()`](https://docs.oracle.com/javase/7/docs/api/java/lang/System.html#nanoTime()).
+No código escrito em linguagem Java abaixo é possível verificar a precisão do relógio utilizando-o para medir o tempo de execução da chamada [`java.lang.Thread.sleep()`](https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.html#sleep(long)) para $1000$ milissegundos.
+
 ```java
 import java.lang.System;
 import java.lang.Thread;
@@ -215,6 +218,16 @@ public class Measure
 }
 ```
 
+> **NOTA** - No caso da linguagem Java, duas possíveis referências para padrão de escrita de código em Java são a [Java Code Conventions](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html) da Oracle; ou a [Java Style Guide](https://google.github.io/styleguide/javaguide.html) da Google.
+
+De forma similar ao que foi apresentado para a linguagem C, nesse código, a marcação do relógio é guardada logo antes e logo após a chamada da função `java.lang.Thread.sleep(1000)`.
+Ao se compilar e executar o programa acima é possível verificar que a saída do programa apresenta o valor `1000145992`.
+
+```console
+term@alg$ javac Measure.java 
+term@alg$ java Measure 
+1000237997
+```
 
 ```java
 public class Measure
