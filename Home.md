@@ -298,6 +298,14 @@ Após converter o valor passado como uma `String` em inteiro por meio da funçã
 Toda essa preparação é necessária para que o função de busca `search()` possa ser chamada de forma correta.
 Ao inseri-la entre as duas chamadas de `java.lang.System.nanoTime()`, e passar como chave de busca o valor de $n$, pode-se estimar o tempo de execução de pior caso para o valor de $n$ passado como argumento.
 
+```console
+term@alg$ javac Measure.java 
+term@alg$ java Measure 10000
+936498
+```
+
+Para gerar o gráfico apresentado, basta reproduzir os passos no final da Seção [C](#c).
+
 ## Python
 
 ```python
