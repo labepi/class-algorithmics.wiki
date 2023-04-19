@@ -180,6 +180,14 @@ term@alg$ for i in {1..60}; do echo $i `./Measure 10000`; done
 60 25536
 ```
 
+Se esses dados forem salvos, por exemplo, em arquivo chamado `c.txt`, é possível gerar o gráfico mostrado acima com o seguinte comando.
+
+```console
+term@alg$ gnuplot
+[...]
+gnuplot> plot "c.txt" with linespoints
+```
+
 ## Java
 
 ```java
