@@ -188,6 +188,10 @@ term@alg$ gnuplot
 gnuplot> plot "c.txt" with linespoints
 ```
 
+Dentro do *prompt* do Gnuplot, utiliza-se o comando `plot` para gerar um gráfico.
+O primeiro parâmetro, `c.txt` no exemplo acima, é o arquivo que contêm os dados das coordenadas $x$ e $y$ de cada ponto separados por linha.
+A opção `with` complementada com `linespoints` define que cada ponto $(x,y)$ terá uma marca e que eles serão interpolados com uma linha (segmento de reta).
+
 ## Java
 
 ```java
