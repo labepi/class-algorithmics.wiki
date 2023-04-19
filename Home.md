@@ -118,7 +118,7 @@ int search(int *v, unsigned int n, int k)
 }
 ```
 
-Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `sleep(1)` na função principal `main()` pela chamada `search(v, n, k)`, onde a variável `k` representa um valor que não está contido no vetor `v` de tamanho `n`.
+Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `sleep(1)` na função principal `main()` pela chamada `search(v, n, k)`, onde a variável `k` representa um valor que não está contido no vetor `v` de tamanho `n`, é possível verificar o seguinte gráfico.
 
 ![Busca em C.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-c.svg)
 
@@ -159,6 +159,8 @@ Esse bloco de memória tem seu endereço armazenado na posição de memória ass
 Em seguida, o vetor representado por `v` é preenchido com valores de $0$ até $(n-1)$.
 Toda essa preparação é necessária para que o função de busca `search()` possa ser chamada de forma correta.
 Ao inseri-la entre as duas chamadas de `clock_gettime()`, e passar como chave de busca o valor de $n$, pode-se estimar o tempo de execução de pior caso para o valor de $n$ passado como argumento.
+
+> **NOTA** - É importante reforçar que antes do retorno da função principal `main()` a porção de memória alocada de forma dinâmica foi liberada com a função `free()`.
 
 ```console
 term@alg$ gcc -Wall Measure.c -o Measure
@@ -229,6 +231,22 @@ term@alg$ java Measure
 1000237997
 ```
 
+Esse valor representa um pouco mais de um segundo, especificamente 1 segundo, 237 microssegundos e 997 nanossegundos.
+Ele é um pouco maior daquele apresentado pela medida obtida pelo código escrito em C.
+Assim como acontece com o programa escrito em C, esse tempo varia pois, durante a execução, o sistema operacional orquestra vários processos no compartilhamento dos recursos computacionais.
+Por exemplo, considere o comando abaixo.
+
+```console
+term@alg$ for i in {1..5}; do java Measure; done
+1000274052
+1000489930
+1000244924
+1000245987
+1000244692
+```
+
+Considerando agora o algoritmo de busca descrito no início do documento, tem-se a seguinte classe `Measure` com o método `Measure.search()` em Java.
+
 ```java
 public class Measure
 {
@@ -246,6 +264,39 @@ public class Measure
     }
 }
 ```
+
+Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `java.lang.Thread.sleep(1000)` no método `Measure.main()` pela chamada `search(v, k)`, onde a variável `k` representa um valor que não está contido no vetor `v` de tamanho `n`, é possível verificar o seguinte gráfico.
+
+![Busca em Java.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-j.svg)
+
+O gráfico acima também foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [Measure.java](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.java).
+O código do método `Measure.main()` é apresentado a seguir.
+
+```java
+    public static void main(String[] args) throws InterruptedException 
+    {
+        long a, b, t;
+        int i;
+        int n = java.lang.Integer.parseInt(args[0]);
+        ArrayList<Integer> v = new ArrayList<Integer>();
+
+        for (i = 0; i < n; i++)
+            v.add(i);
+
+        b = java.lang.System.nanoTime();
+        search(v, n);
+        a = java.lang.System.nanoTime();
+
+        t = (a - b);
+
+        java.lang.System.out.println(t);
+    }
+```
+
+Nesse código é possível verificar que a variável `n` é definida com base no primeiro argumento (`args[0]`) passado pela linha de comando do *shell*.
+Após converter o valor passado como uma `String` em inteiro por meio da função `java.lang.Integer.parseInt()`, é associado a variável `v` um novo `ArrayList<Integer>` que logo em seguida é preenchido com valores de $0$ até $(n-1)$.
+Toda essa preparação é necessária para que o função de busca `search()` possa ser chamada de forma correta.
+Ao inseri-la entre as duas chamadas de `java.lang.System.nanoTime()`, e passar como chave de busca o valor de $n$, pode-se estimar o tempo de execução de pior caso para o valor de $n$ passado como argumento.
 
 ## Python
 
