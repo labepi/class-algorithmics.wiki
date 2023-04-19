@@ -122,7 +122,63 @@ Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `sleep(1)` n
 
 ![Busca em C.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-c.svg)
 
-O gráfico acima foi gerado com base no arquivo [Measure.c](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.c).
+O gráfico acima foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [Measure.c](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.c).
+O código da função `main()` é apresentado a seguir.
+
+```c
+int main(int argc, char **argv)
+{
+    struct timespec a, b;
+    unsigned int t;
+    
+    unsigned int n = atoi(argv[1]);
+    int i, *v;
+
+    v = (int *) malloc(n * sizeof(int));
+
+    for (i = 0; i < n; i++)
+        v[i] = i;
+
+    clock_gettime(CLOCK_MONOTONIC, &b);
+    search(v, n, n);
+    clock_gettime(CLOCK_MONOTONIC, &a);
+
+    t = (a.tv_sec * 1e9 + a.tv_nsec) - (b.tv_sec * 1e9 + b.tv_nsec);
+
+    printf("%u\n", t);
+
+    free(v);
+
+    return 0;
+}
+```
+
+Nesse código é possível verificar que a variável `n` é definida com base no segundo argumento (`argv[1]`) passado pela linha de comando do *shell*.
+Após converter o valor passado como uma cadeia de caracteres em inteiro por maio da função `atoi()`, é criado um bloco de memória capaz de guardar $n$ valores de tamanho `sizeof(int)`.
+Esse bloco de memória tem seu endereço armazenado na posição de memória associada a variável `v`.
+Em seguida, o vetor representado por `v` é preenchido com valores de $0$ até $(n-1)$.
+Toda essa preparação é necessária para que o função de busca `search()` possa ser chamada de forma correta.
+Ao inseri-la entre as duas chamadas de `clock_gettime()`, e passar como chave de busca o valor de $n$, pode-se estimar o tempo de execução de pior caso para o valor de $n$ passado como argumento.
+
+```console
+term@alg$ gcc -Wall Measure.c -o Measure
+term@alg$ ./Measure 10000
+25383
+```
+
+É possível ainda repetir experimento acima uma quantidade definida de vezes.
+Por exemplo, para 60 execuções com o valor de $n=10000$ pode-se utilizar o seguinte comando.
+
+```console
+term@alg$ for i in {1..60}; do echo $i `./Measure 10000`; done
+1 22927
+2 22948
+3 22914
+[...]
+58 25536
+59 25513
+60 25536
+```
 
 ## Java
 
