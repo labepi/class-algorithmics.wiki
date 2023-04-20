@@ -312,13 +312,10 @@ Para gerar o gráfico apresentado, basta reproduzir os passos no final da Seçã
 import time
 
 if __name__ == "__main__":
-
     b = time.time_ns()
     time.sleep(1)
     a = time.time_ns()
-
     t = a - b
-
     print(t)
 ```
 
