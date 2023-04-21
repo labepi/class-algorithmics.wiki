@@ -293,7 +293,7 @@ O código do método `Measure.main()` é apresentado a seguir.
     }
 ```
 
-> **NOTA** - É recomendável o uso do método [`indexOf()`](https://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html#indexOf(java.lang.Object)) para busca quando se usa `java.util.ArrayList`. Porém, para fins didáticos, é utilizado nesse exemplo o mesmo procedimento para todas a linguagens.
+> **NOTA** - É recomendável o uso do método [`indexOf()`](https://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html#indexOf(java.lang.Object)) para busca quando se usa [`java.util.ArrayList`](https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html). Porém, para fins didáticos, é utilizado nesse exemplo o mesmo procedimento para todas a linguagens.
 
 Nesse código é possível verificar que a variável `n` é definida com base no primeiro argumento (`args[0]`) passado pela linha de comando do *shell*.
 Após converter o valor passado como uma `String` em inteiro por meio da função `java.lang.Integer.parseInt()`, é associado a variável `v` um novo `ArrayList<Integer>` que logo em seguida é preenchido com valores de $0$ até $(n-1)$.
