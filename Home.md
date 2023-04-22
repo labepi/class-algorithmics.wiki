@@ -500,6 +500,8 @@ Para gerar o gráfico apresentado, basta reproduzir os passos no final da Seçã
 
 # Comparação
 
+No gráfico abaixo é possível comparar o comportamento das medidas de tempo de execução de cada uma das implementações do algoritmo de busca para o pior caso e com tamanho $n=10000$.
+
 ![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot.svg)
 
 # References
