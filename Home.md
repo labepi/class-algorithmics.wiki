@@ -384,6 +384,13 @@ Após converter o valor passado como uma String em inteiro por meio da função 
 Toda essa preparação é necessária para que o função de busca `search()` possa ser chamada de forma correta.
 Ao inseri-la entre as duas chamadas de `time.time_ns()`, e passar como chave de busca o valor de $n$, pode-se estimar o tempo de execução de pior caso para o valor de passado como argumento.
 
+```console
+term@alg$ python Measure.py 10000
+603745
+```
+
+Para gerar o gráfico apresentado, basta reproduzir os passos no final da Seção [C](#c).
+
 ## Rust
 
 ```rust
