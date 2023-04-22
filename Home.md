@@ -326,7 +326,7 @@ if __name__ == "__main__":
 > **NOTA** - No caso da linguagem Python, duas possíveis referências para padrão de escrita de código são a [Style Guide for Python Code](https://peps.python.org/pep-0008/) (PEP 8); ou a [Python Style Guide](https://google.github.io/styleguide/pyguide.html) da Google.
 
 De forma similar ao que foi apresentado para a linguagem C, nesse código, a marcação do relógio é guardada logo antes e logo após a chamada da função `time.sleep(1)`.
-Ao se compilar e executar o programa acima é possível verificar que a saída do programa apresenta o valor `1001188089`.
+Ao se executar o programa acima é possível verificar que a saída do programa apresenta o valor `1001188089`.
 
 ```console
 term@alg$ python Measure.py
@@ -393,6 +393,9 @@ Para gerar o gráfico apresentado, basta reproduzir os passos no final da Seçã
 
 ## Rust
 
+Na linguagem Rust, uma das funções que podem ser utilizadas para estimar o tempo de execução de um trecho de código é a [`time::Instant::now()`](https://doc.rust-lang.org/std/time/struct.Instant.html#method.now).
+No código escrito em linguagem Rust abaixo é possível verificar a precisão do relógio utilizando-o para medir o tempo de execução da chamada [`thread::sleep()`](https://doc.rust-lang.org/stable/std/thread/fn.sleep.html) para $1$ segundo (`time::Duration::from_secs(1)`).
+
 ```rust
 use std::{thread, time};
 
@@ -407,6 +410,33 @@ fn main()
     println!("{}", measure.as_nanos());
 }
 ```
+
+> **NOTA** - No caso da linguagem Rust, a referência para padrão de escrita de código é a [Style Guidelines](https://doc.rust-lang.org/1.0.0/style/README.html).
+
+De forma similar ao que foi apresentado para a linguagem C, nesse código, a marcação do relógio é guardada logo antes e logo após a chamada do método `thread::sleep(duration)`.
+Ao se compilar e executar o programa acima é possível verificar que a saída do programa apresenta o valor `1000236476`.
+
+```console
+term@alg$ rustc Measure.rs 
+term@alg$ ./Measure 
+1000236476
+```
+
+Esse valor representa um pouco mais de um segundo, especificamente 1 segundo, 236 microssegundos e 476 nanossegundos.
+Ele é um pouco maior daquele apresentado pela medida obtida pelo código escrito em C.
+Assim como acontece com o programa escrito em C, esse tempo varia pois, durante a execução, o sistema operacional orquestra vários processos no compartilhamento dos recursos computacionais.
+Por exemplo, considere o comando abaixo.
+
+```console
+term@alg$ for i in {1..5}; do ./Measure; done
+1000231835
+1000248241
+1000219463
+1000156072
+1000099578
+```
+
+Considerando agora o algoritmo de busca descrito no início do documento, tem-se a seguinte definição de função `search()` em Rust.
 
 ```rust
 fn search(v: &mut Vec<i32>, k: i32) -> i32
@@ -426,6 +456,10 @@ fn search(v: &mut Vec<i32>, k: i32) -> i32
     return -1;
 }
 ```
+
+Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `thread::sleep(duration)` no código principal pela chamada `search(v, k)`, onde a variável `k` representa um valor que não está contido no vetor `v` de tamanho `n`, é possível verificar o seguinte gráfico.
+
+![Busca em Rust.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-r.svg)
 
 # Comparação
 
