@@ -122,7 +122,7 @@ Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `sleep(1)` n
 
 ![Busca em C.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-c.svg)
 
-O gráfico acima foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [Measure.c](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.c).
+O gráfico acima foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [`Measure.c`](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.c).
 O código da função `main()` é apresentado a seguir.
 
 ```c
@@ -269,7 +269,7 @@ Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `java.lang.T
 
 ![Busca em Java.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-j.svg)
 
-O gráfico acima também foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [Measure.java](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.java).
+O gráfico acima também foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [`Measure.java`](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.java).
 O código do método `Measure.main()` é apresentado a seguir.
 
 ```java
@@ -363,7 +363,7 @@ Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `time.sleep(
 
 ![Busca em Python.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-p.svg)
 
-O gráfico acima também foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [Measure.py](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.py).
+O gráfico acima também foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [`Measure.py`](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.py).
 O código da seção principal é apresentado a seguir.
 
 ```python
@@ -377,7 +377,7 @@ if __name__ == "__main__":
     print(t)
 ```
 
-> **NOTA** - É recomendável o uso do método [index()](https://docs.python.org/3/tutorial/datastructures.html) para busca quando se usa listas. Porém, para fins didáticos, é utilizado nesse exemplo o mesmo procedimento para todas a linguagens.
+> **NOTA** - É recomendável o uso do método [`index()`](https://docs.python.org/3/tutorial/datastructures.html) para busca quando se usa listas. Porém, para fins didáticos, é utilizado nesse exemplo o mesmo procedimento para todas a linguagens.
 
 Nesse código é possível verificar que a variável `n` é definida com base no primeiro argumento (`sys.argv[1]`) passado pela linha de comando do shell.
 Após converter o valor passado como uma String em inteiro por meio da função `int()`, é associado a variável `v` uma nova lista preenchida com valores de $0$ até $(n-1)$ com a ajuda da função `range()`.
@@ -460,6 +460,29 @@ fn search(v: &mut Vec<i32>, k: i32) -> i32
 Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `thread::sleep(duration)` no código principal pela chamada `search(v, k)`, onde a variável `k` representa um valor que não está contido no vetor `v` de tamanho `n`, é possível verificar o seguinte gráfico.
 
 ![Busca em Rust.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-r.svg)
+
+O gráfico acima também foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [`Measure.rs`](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.rs).
+O código da seção principal é apresentado a seguir.
+
+```rust
+fn main()
+{
+    let mut args: std::env::Args = env::args();
+    let n: usize = args.nth(1).unwrap().parse().unwrap();
+    let mut v: Vec<i32> = Vec::with_capacity(n);
+
+    for i in 0..(n - 1)
+    {
+        v.push(i as i32);
+    }
+
+    let now = time::Instant::now();
+    search(&mut v, n as i32);
+    let measure = now.elapsed();
+
+    println!("{}", measure.as_nanos());
+}
+```
 
 # Comparação
 
