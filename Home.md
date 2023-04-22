@@ -310,6 +310,8 @@ Para gerar o gráfico apresentado, basta reproduzir os passos no final da Seçã
 
 ## Python
 
+Na linguagem Python, uma das funções que podem ser utilizadas para estimar o tempo de execução de um trecho de código é a [`time.time_ns()`](https://docs.python.org/3/library/time.html#time.time_ns). No código escrito em linguagem Python abaixo é possível verificar a precisão do relógio utilizando-o para medir o tempo de execução da chamada [`time.sleep()`](https://docs.python.org/3/library/time.html#time.sleep) para $1$ segundo.
+
 ```python
 import time
 
@@ -321,6 +323,32 @@ if __name__ == "__main__":
     print(t)
 ```
 
+> **NOTA** - No caso da linguagem Python, duas possíveis referências para padrão de escrita de código são a [Style Guide for Python Code](https://peps.python.org/pep-0008/) (PEP 8); ou a [Python Style Guide](https://google.github.io/styleguide/pyguide.html) da Google.
+
+De forma similar ao que foi apresentado para a linguagem C, nesse código, a marcação do relógio é guardada logo antes e logo após a chamada da função `time.sleep(1)`.
+Ao se compilar e executar o programa acima é possível verificar que a saída do programa apresenta o valor `1001188089`.
+
+```console
+term@alg$ python Measure.py
+1001188089
+```
+
+Esse valor representa um pouco mais de um segundo, especificamente 1 segundo, 1 milissegundo, 188 microssegundos e 89 nanossegundos.
+Ele é um pouco maior daquele apresentado pela medida obtida pelo código escrito em C.
+Assim como acontece com o programa escrito em C, esse tempo varia pois, durante a execução, o sistema operacional orquestra vários processos no compartilhamento dos recursos computacionais.
+Por exemplo, considere o comando abaixo.
+
+```console
+term@alg$ for i in {1..5}; do python Measure.py; done
+1001247334
+1001270126
+1000770182
+1001182344
+1001363186
+```
+
+Considerando agora o algoritmo de busca descrito no início do documento, tem-se a seguinte definição de função `search()` em Python.
+
 ```python
 def search(v, k):
     n = len(v)
@@ -330,6 +358,31 @@ def search(v, k):
             return n
     return -1
 ```
+
+Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `time.sleep(1)` no código principal pela chamada `search(v, k)`, onde a variável `k` representa um valor que não está contido no vetor `v` de tamanho `n`, é possível verificar o seguinte gráfico.
+
+![Busca em Python.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-p.svg)
+
+O gráfico acima também foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [Measure.py](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.py).
+O código da seção principal é apresentado a seguir.
+
+```python
+if __name__ == "__main__":
+    n = int(sys.argv[1])
+    v = list(range(n))
+    b = time.time_ns()
+    search(v, n)
+    a = time.time_ns()
+    t = a - b
+    print(t)
+```
+
+> **NOTA** - É recomendável o uso do método [index()](https://docs.python.org/3/tutorial/datastructures.html) para busca quando se usa listas. Porém, para fins didáticos, é utilizado nesse exemplo o mesmo procedimento para todas a linguagens.
+
+Nesse código é possível verificar que a variável `n` é definida com base no primeiro argumento (`sys.argv[1]`) passado pela linha de comando do shell.
+Após converter o valor passado como uma String em inteiro por meio da função `int()`, é associado a variável `v` uma nova lista preenchida com valores de $0$ até $(n-1)$ com a ajuda da função `range()`.
+Toda essa preparação é necessária para que o função de busca `search()` possa ser chamada de forma correta.
+Ao inseri-la entre as duas chamadas de `time.time_ns()`, e passar como chave de busca o valor de $n$, pode-se estimar o tempo de execução de pior caso para o valor de passado como argumento.
 
 ## Rust
 
