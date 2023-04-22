@@ -413,7 +413,7 @@ fn main()
 
 > **NOTA** - No caso da linguagem Rust, a referência para padrão de escrita de código é a [Style Guidelines](https://doc.rust-lang.org/1.0.0/style/README.html).
 
-De forma similar ao que foi apresentado para a linguagem C, nesse código, a marcação do relógio é guardada logo antes e logo após a chamada do método `thread::sleep(duration)`.
+De forma similar, mas um pouco mais elegante que nas demais linguagens, nesse código, a marcação do relógio é guardada logo antes pela chamada `thread::sleep(duration)` e a diferença já é computada logo após a chamada do método `thread::sleep(duration)` pelo método `now.elapsed()`.
 Ao se compilar e executar o programa acima é possível verificar que a saída do programa apresenta o valor `1000236476`.
 
 ```console
@@ -462,7 +462,7 @@ Ao se criar um vetor de tamanho $n=10000$ e substituir a chamada de `thread::sle
 ![Busca em Rust.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot-r.svg)
 
 O gráfico acima também foi gerado com o programa [Gnuplot](http://www.gnuplot.info/) utilizando como base 60 amostras de execução gerados por um programa compilado a partir do arquivo [`Measure.rs`](https://github.com/jpzm/class-algorithmics/blob/main/performance/Measure.rs).
-O código da seção principal é apresentado a seguir.
+O código da função principal `main()` é apresentado a seguir.
 
 ```rust
 fn main()
@@ -483,6 +483,20 @@ fn main()
     println!("{}", measure.as_nanos());
 }
 ```
+
+> **NOTA** - É recomendável o uso do método [`position()`](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.position) para busca quando se usa listas. Porém, para fins didáticos, é utilizado nesse exemplo o mesmo procedimento para todas a linguagens.
+
+Nesse código é possível verificar que a variável `n` é definida com base no primeiro argumento (`args.nth(1)`) passado pela linha de comando do shell.
+Após converter o valor passado como uma String em inteiro por meio da função `parse()`, é associado a variável `v` uma estrutura do tipo [`Vec<i32>`](https://doc.rust-lang.org/std/vec/struct.Vec.html) preenchida com valores de $0$ até $(n-1)$.
+Toda essa preparação é necessária para que o função de busca `search()` possa ser chamada de forma correta.
+Ao inseri-la entre as chamadas ao relógio, e passar como chave de busca o valor de $n$, pode-se estimar o tempo de execução de pior caso para o valor de passado como argumento.
+
+```console
+term@alg$ ./Measure 10000
+252003
+```
+
+Para gerar o gráfico apresentado, basta reproduzir os passos no final da Seção [C](https://github.com/jpzm/class-algorithmics/wiki#c).
 
 # Comparação
 
