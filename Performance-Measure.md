@@ -28,7 +28,10 @@ onde o $w$ em $T_w(n)$ indica que o tempo é o de pior caso (do inglês, *worst*
 É possível reorganizar os termos da equação de forma a chegar na equação
 $$T_w(n)=na+b \text{ ,}$$
 onde a constante $a=c_2+c_3$ e a constante $b=c_1+c_2+c_5$.
-Nesse documento, é descrito como é possível verificar esse resultado a partir da implementação desse algoritmo em quatro em linguagens de programação distintas.
+
+# Implementation
+
+Nessa seção, é descrito como é possível verificar o resultado analítico anterior a partir da implementação desse algoritmo em quatro em linguagens de programação distintas: C, Java, Python e Rust.
 
 ## C
 
@@ -503,6 +506,10 @@ Para gerar o gráfico apresentado, basta reproduzir os passos no final da Seçã
 No gráfico abaixo é possível comparar o comportamento das medidas de tempo de execução de cada uma das implementações do algoritmo de busca para o pior caso e com tamanho $n=10000$.
 
 ![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot.svg)
+
+É possível verificar que, dentre as linguagens testadas e utilizando-se dos códigos descritos na seção anterior, as implementações podem ser ordenadas pela performance da seguinte forma: C, Rust, Python e Java.
+Porém, para um valor fixo de $n$ não é prudente generalizar essa afirmação.
+Para isso, é razoável verificar como o tempo de execução se comporta quando o valor de $n$ aumenta.
 
 # References
 
