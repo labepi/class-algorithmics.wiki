@@ -508,8 +508,28 @@ No gráfico abaixo é possível comparar o comportamento das medidas de tempo de
 ![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot.svg)
 
 É possível verificar que, dentre as linguagens testadas e utilizando-se dos códigos descritos na seção anterior, as implementações podem ser ordenadas pela performance da seguinte forma: C, Rust, Python e Java.
-Porém, para um valor fixo de $n$ não é prudente generalizar essa afirmação.
-Para isso, é razoável verificar como o tempo de execução se comporta quando o valor de $n$ aumenta.
+Ao se considerar o tempo médio para a linguagem C ($\approx 25299 ns$) e o para a linguagem Java ($\approx 924926 ns$), tem-se que o código em C executa, aproximadamente 36 vezes mais rápido que o equivalente em Java.
+
+> **NOTA** - Apenas o tempo de execução não é parâmetro suficiente para escolha de uma determinada linguagem. Porém ele serve como base para o seguinte questionamento: a queda de performance de uma linguagem é significativa o suficiente para descartá-la mesmo considerando os demais requisitos para os quais ele é vantajosa?
+
+Para um valor fixo de $n$ não é prudente generalizar o comportamento do tempo de execução de um programa.
+Para isso, é razoável verificar como o tempo de execução se comporta quando o valor de $n$ varia.
+
+```console
+term@alg$ ./iterate.sh 
+
+Wrong number of arguments.
+
+SYNTAX:
+./iterate.sh <executions> <size-start> <size-pass> <size-end> <program> <name>
+
+  <executions> - number of program execution iterations
+  <size-start> - initial value of 'n' (size of the problem instance)
+  <size-pass>  - increment value of 'n' (size of the problem instance)
+  <size-end>   - final value of 'n' (size of the problem instance)
+  <program>    - program string (name plus aditional arguments)
+  <name>       - base string used to create filenames
+```
 
 # References
 
