@@ -518,8 +518,6 @@ Para isso, é razoável verificar como o tempo de execução se comporta quando 
 ```console
 term@alg$ ./iterate.sh 
 
-Wrong number of arguments.
-
 SYNTAX:
 ./iterate.sh <executions> <size-start> <size-pass> <size-end> <program> <name>
 
