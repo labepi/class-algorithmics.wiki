@@ -1,4 +1,4 @@
-# Performance Measure
+# Introduction
 
 [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth), em seu livro
 [The Art of Computer Programming](https://en.wikipedia.org/wiki/The_Art_of_Computer_Programming),
