@@ -531,6 +531,27 @@ SYNTAX:
   <name>       - base string used to create filenames
 ```
 
+```console
+term@alg$ ./iterate.sh 50 1000 100 1500 ./Measure c
+term@alg$ ls *.txt
+c-50-1000.txt  c-50-1200.txt  c-50-1400.txt  c.txt
+c-50-1100.txt  c-50-1300.txt  c-50-1500.txt
+```
+
+```console
+term@alg$ cat c.txt 
+1000 1981.9 39.638 2238 1871 50 c-50-1000.txt
+1100 1990.56 39.8112 2117 1885 50 c-50-1100.txt
+1200 2094.18 41.8836 2155 2055 50 c-50-1200.txt
+1300 3579.1 71.582 68727 2215 50 c-50-1300.txt
+1400 2419.5 48.39 2508 2357 50 c-50-1400.txt
+1500 2583.44 51.6688 2631 2516 50 c-50-1500.txt
+```
+
+![Comparativo C, Java, Python e Rust.](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/performance/data/n-100-100-900/plot.svg)
+
+![Comparativo C e Rust.](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/performance/data/n-100-100-900/plot-cr.svg)
+
 # References
 
 [1] Donald Knuth. [The Art of Computer Programming](https://en.wikipedia.org/wiki/The_Art_of_Computer_Programming).
