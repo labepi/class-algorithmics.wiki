@@ -498,7 +498,7 @@ term@alg$ ./Measure 10000
 
 Para gerar o gráfico apresentado, basta reproduzir os passos no final da Seção [C](https://github.com/jpzm/class-algorithmics/wiki#c).
 
-# Comparação
+# Comparison
 
 No gráfico abaixo é possível comparar o comportamento das medidas de tempo de execução de cada uma das implementações do algoritmo de busca para o pior caso e com tamanho $n=10000$.
 
