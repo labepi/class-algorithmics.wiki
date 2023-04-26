@@ -508,7 +508,7 @@ No gráfico abaixo é possível comparar o comportamento das medidas de tempo de
 ![Comparativo.](https://github.com/jpzm/class-algorithmics/blob/main/performance/data/n-10000/plot.svg)
 
 É possível verificar que, dentre as linguagens testadas e utilizando-se dos códigos descritos na seção anterior, as implementações podem ser ordenadas pela performance da seguinte forma: C, Rust, Python e Java.
-Ao se considerar o tempo médio para a linguagem C ($\approx 25299 ns$) e o para a linguagem Java ($\approx 924926 ns$), tem-se que o código em C executa, aproximadamente 36 vezes mais rápido que o equivalente em Java.
+Ao se considerar a média das medidas de tempo de execução para a linguagem C ($\approx 25299\text{ ns}$) e para a linguagem Java ($\approx 924926\text{ ns}$), tem-se que o código em C executa, aproximadamente 36 vezes mais rápido que o equivalente em Java.
 
 > **NOTA** - Apenas o tempo de execução não é parâmetro suficiente para escolha de uma determinada linguagem. Porém ele serve como base para o seguinte questionamento: a queda de performance de uma linguagem é significativa o suficiente para descartá-la mesmo considerando os demais requisitos para os quais ele é vantajosa?
 
@@ -525,7 +525,7 @@ SYNTAX:
   <size-start> - initial value of 'n' (size of the problem instance)
   <size-pass>  - increment value of 'n' (size of the problem instance)
   <size-end>   - final value of 'n' (size of the problem instance)
-  <program>    - program string (name plus aditional arguments)
+  <program>    - program string (name plus additional arguments)
   <name>       - base string used to create filenames
 ```
 
