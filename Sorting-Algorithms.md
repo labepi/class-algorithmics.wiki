@@ -85,7 +85,7 @@ Ordenação por seleção `selection-sort()`.
 `7.`$\qquad \text{return }(d + 1)$  
 
 
-# Sorting by Counting
+# Space vs Time
 
 ## Comparison Counting
 
