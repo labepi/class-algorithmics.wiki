@@ -57,26 +57,32 @@ Ordenação por seleção `selection-sort()`.
 `   `$\text{algorithm merge}(v, s, m, e)$  
 ` 1.`$\qquad p \leftarrow s$  
 ` 2.`$\qquad q \leftarrow m + 1$  
-` 3.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ then}$  
+` 3.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ do}$  
 ` 4.`$\qquad|\qquad \text{if } (q \gt e) \text{ or } ((p \leq m) \text{ and } (v[p] < v[q])) \text{ then}$  
 ` 5.`$\qquad|\qquad|\qquad w[i] \leftarrow v[p]$  
 ` 6.`$\qquad|\qquad|\qquad p \leftarrow p + 1$  
 `   `$\qquad|\qquad \text{else}$  
 ` 7.`$\qquad|\qquad|\qquad w[i] \leftarrow v[q]$  
 ` 8.`$\qquad|\qquad|\qquad q \leftarrow q + 1$  
-` 9.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ then}$  
+` 9.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ do}$  
 `10.`$\qquad|\qquad v[s + i - 1] \leftarrow w[i]$  
 
 ## Quick Sort
 
 `  `$\text{algorithm quick-sort}(v, s, e)$  
 `1.`$\qquad \text{if } s < e \text{ then}$  
-`2.`$\qquad|\qquad p \leftarrow \text{partition}(v, s, q)$  
-`3.`$\qquad|\qquad \text{merge-sort}(v, s, p - 1)$  
-`4.`$\qquad|\qquad \text{merge-sort}(v, p + 1, e)$  
+`2.`$\qquad|\qquad p \leftarrow \text{partition}(v, s, e)$  
+`3.`$\qquad|\qquad \text{quick-sort}(v, s, p - 1)$  
+`4.`$\qquad|\qquad \text{quick-sort}(v, p + 1, e)$  
 
 `  `$\text{algorithm partition}(v, s, e)$  
-`1.`$\qquad p \leftarrow s$  
+`1.`$\qquad d \leftarrow s - 1$  
+`2.`$\qquad \text{for } i \text{ from } s \text{ to } (e - 1) \text{ do}$  
+`3.`$\qquad|\qquad \text{if } v[i] \leq v[e] \text{ then}$  
+`4.`$\qquad|\qquad|\qquad d \leftarrow d + 1$  
+`5.`$\qquad|\qquad|\qquad \text{swap}(v[d], v[i])$  
+`6.`$\qquad \text{swap}(v[d + 1], v[e])$  
+`7.`$\qquad \text{return }(d + 1)$  
 
 
 # Space vs Time
