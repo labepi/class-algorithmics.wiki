@@ -26,21 +26,21 @@ Ordenação por seleção `selection-sort()`.
 ## Inserction Sort
 
 `  `$\text{algorithm inserction-sort}(v, n)$  
-`1.`$\qquad \text{for } s \text{ from } 2 \text{ to } n \text{ do}$  
-`2.`$\qquad|\qquad i \leftarrow s$  
+`1.`$\qquad \text{for } e \text{ from } 2 \text{ to } n \text{ do}$  
+`2.`$\qquad|\qquad i \leftarrow e$  
 `3.`$\qquad|\qquad \text{while } i \gt 1 \text{ and } v[i - 1] \gt v[i] \text{ do}$  
 `4.`$\qquad|\qquad|\qquad \text{swap}(v[i - 1], v[i])$  
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
 
 ## Recursive Inserction Sort 
 
-`  `$\text{algorithm inserction-sort}(v, n, s:2)$  
-`1.`$\qquad \text{if } s < n \text{ then}$  
-`2.`$\qquad|\qquad i \leftarrow s$  
+`  `$\text{algorithm inserction-sort}(v, n, e)$  
+`1.`$\qquad \text{if } e \leq n \text{ then}$  
+`2.`$\qquad|\qquad i \leftarrow e$  
 `3.`$\qquad|\qquad \text{while } (i \gt 1) \text{ and } (v[i - 1] \gt v[i]) \text{ do}$  
 `4.`$\qquad|\qquad|\qquad \text{swap}(v[i - 1], v[i])$  
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
-`6.`$\qquad|\qquad \text{inserction-sort}(v, n, s + 1)$  
+`6.`$\qquad|\qquad \text{inserction-sort}(v, n, e + 1)$  
 
 # Divide to Conquer
 
@@ -85,14 +85,25 @@ Ordenação por seleção `selection-sort()`.
 `7.`$\qquad \text{return }(d + 1)$  
 
 
-# Space vs Time
+# Sorting by Counting
 
-## Counting Sort
+## Comparison Counting
 
-`  `$\text{algorithm counting-sort}(v, n)$  
-`1.`$\qquad p \leftarrow s$  
+`   `$\text{algorithm counting-sort}(v, n)$  
+` 1.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
+` 2.`$\qquad|\qquad c[i] \leftarrow 0$  
+` 3.`$\qquad \text{for } i \text{ from } 1 \text{ to } (n - 1) \text{ do}$  
+` 4.`$\qquad|\qquad \text{for } j \text{ from } (i + 1) \text{ to } n \text{ do}$  
+` 5.`$\qquad|\qquad|\qquad \text{if } v[i] \lt v[j] \text{ then}$  
+` 6.`$\qquad|\qquad|\qquad|\qquad c[j] \leftarrow c[j] + 1$  
+` 7.`$\qquad|\qquad|\qquad \text{else}$  
+` 8.`$\qquad|\qquad|\qquad|\qquad c[i] \leftarrow c[i] + 1$  
+` 9.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
+`10.`$\qquad|\qquad s[c[i] + 1] \leftarrow v[i]$  
+`11.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
+`12.`$\qquad|\qquad v[i] \leftarrow s[i]$  
 
-## Distribution Sort
+## Distribution Counting
 
 `  `$\text{algorithm distribution-sort}(v, n)$  
 `1.`$\qquad p \leftarrow s$  
