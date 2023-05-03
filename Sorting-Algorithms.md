@@ -23,6 +23,8 @@ Ordenação por seleção `selection-sort()`.
 
 # Decrease to Conquer
 
+## Inserction Sort
+
 `  `$\text{algorithm inserction-sort}(v, n)$  
 `1.`$\qquad \text{for } s \text{ from } 2 \text{ to } n \text{ do}$  
 `2.`$\qquad|\qquad i \leftarrow s$  
@@ -30,29 +32,61 @@ Ordenação por seleção `selection-sort()`.
 `4.`$\qquad|\qquad|\qquad \text{swap}(v[i - 1], v[i])$  
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
 
+## Recursive Inserction Sort 
+
 `  `$\text{algorithm inserction-sort}(v, n, s:2)$  
 `1.`$\qquad \text{if } s < n \text{ then}$  
 `2.`$\qquad|\qquad i \leftarrow s$  
-`3.`$\qquad|\qquad \text{while } i \gt 1 \text{ and } v[i - 1] \gt v[i] \text{ do}$  
+`3.`$\qquad|\qquad \text{while } (i \gt 1) \text{ and } (v[i - 1] \gt v[i]) \text{ do}$  
 `4.`$\qquad|\qquad|\qquad \text{swap}(v[i - 1], v[i])$  
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
 `6.`$\qquad|\qquad \text{inserction-sort}(v, n, s + 1)$  
 
 # Divide to Conquer
 
+## Merge Sort
 
 `  `$\text{algorithm merge-sort}(v, s, e)$  
-`1.`$\qquad \text{if } s < n \text{ then}$  
+`1.`$\qquad \text{if } s < e \text{ then}$  
 `2.`$\qquad|\qquad m \leftarrow \lfloor (s + e) / 2 \rfloor$  
 `3.`$\qquad|\qquad \text{merge-sort}(v, s, m)$  
 `4.`$\qquad|\qquad \text{merge-sort}(v, m + 1, e)$  
 `5.`$\qquad|\qquad \text{merge}(v, s, m, e)$  
 
 
-`  `$\text{algorithm merge}(v, s, m, e)$  
-`2.`$\qquad p \leftarrow s$  
-`2.`$\qquad q \leftarrow m + 1$  
-`1.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ then}$  
-`2.`$\qquad|\qquad \text{if } v[p] < v[q] \text{ then}$  
+`   `$\text{algorithm merge}(v, s, m, e)$  
+` 1.`$\qquad p \leftarrow s$  
+` 2.`$\qquad q \leftarrow m + 1$  
+` 3.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ then}$  
+` 4.`$\qquad|\qquad \text{if } (q \gt e) \text{ or } ((p \leq m) \text{ and } (v[p] < v[q])) \text{ then}$  
+` 5.`$\qquad|\qquad|\qquad w[i] \leftarrow v[p]$  
+` 6.`$\qquad|\qquad|\qquad p \leftarrow p + 1$  
+`   `$\qquad|\qquad \text{else}$  
+` 7.`$\qquad|\qquad|\qquad w[i] \leftarrow v[q]$  
+` 8.`$\qquad|\qquad|\qquad q \leftarrow q + 1$  
+` 9.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ then}$  
+`10.`$\qquad|\qquad v[s + i - 1] \leftarrow w[i]$  
+
+## Quick Sort
+
+`  `$\text{algorithm quick-sort}(v, s, e)$  
+`1.`$\qquad \text{if } s < e \text{ then}$  
+`2.`$\qquad|\qquad p \leftarrow \text{partition}(v, s, q)$  
+`3.`$\qquad|\qquad \text{merge-sort}(v, s, p - 1)$  
+`4.`$\qquad|\qquad \text{merge-sort}(v, p + 1, e)$  
+
+`  `$\text{algorithm partition}(v, s, e)$  
+`1.`$\qquad p \leftarrow s$  
+
 
 # Space vs Time
+
+## Counting Sort
+
+`  `$\text{algorithm counting-sort}(v, n)$  
+`1.`$\qquad p \leftarrow s$  
+
+## Distribution Sort
+
+`  `$\text{algorithm distribution-sort}(v, n)$  
+`1.`$\qquad p \leftarrow s$  
