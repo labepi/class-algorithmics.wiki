@@ -40,4 +40,19 @@ Ordenação por seleção `selection-sort()`.
 
 # Divide to Conquer
 
+
+`  `$\text{algorithm merge-sort}(v, s, e)$  
+`1.`$\qquad \text{if } s < n \text{ then}$  
+`2.`$\qquad|\qquad m \leftarrow \lfloor (s + e) / 2 \rfloor$  
+`3.`$\qquad|\qquad \text{merge-sort}(v, s, m)$  
+`4.`$\qquad|\qquad \text{merge-sort}(v, m + 1, e)$  
+`5.`$\qquad|\qquad \text{merge}(v, s, m, e)$  
+
+
+`  `$\text{algorithm merge}(v, s, m, e)$  
+`2.`$\qquad p \leftarrow s$  
+`2.`$\qquad q \leftarrow m + 1$  
+`1.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ then}$  
+`2.`$\qquad|\qquad \text{if } v[p] < v[q] \text{ then}$  
+
 # Space vs Time
