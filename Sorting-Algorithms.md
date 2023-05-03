@@ -109,14 +109,14 @@ Ordenação por seleção `selection-sort()`.
 ` 1.`$\qquad s \leftarrow \text{min}(v,n)$  
 ` 2.`$\qquad b \leftarrow \text{max}(v,n)$  
 ` 3.`$\qquad \text{for } i \text{ from } 1 \text{ to } (b - s + 1) \text{ do}$  
-` 4.`$\qquad|\qquad f[i] \leftarrow 0$  
+` 4.`$\qquad|\qquad c[i] \leftarrow 0$  
 ` 5.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
-` 6.`$\qquad|\qquad f[v[i] - s + 1] \leftarrow f[v[i] - s + 1] + 1$  
+` 6.`$\qquad|\qquad c[v[i] - s + 1] \leftarrow c[v[i] - s + 1] + 1$  
 ` 7.`$\qquad \text{for } i \text{ from } 2 \text{ to } (b - s + 1) \text{ do}$  
-` 8.`$\qquad|\qquad f[i] \leftarrow f[i] + f[i - 1]$  
+` 8.`$\qquad|\qquad c[i] \leftarrow c[i] + c[i - 1]$  
 ` 9.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
 `10.`$\qquad|\qquad d \leftarrow v[i] - s + 1$  
-`11.`$\qquad|\qquad s[f[d]] \leftarrow v[i]$  
-`12.`$\qquad|\qquad f[d] \leftarrow f[d] - 1$  
+`11.`$\qquad|\qquad s[c[d]] \leftarrow v[i]$  
+`12.`$\qquad|\qquad c[d] \leftarrow c[d] - 1$  
 `13.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
 `14.`$\qquad|\qquad v[i] \leftarrow s[i]$  
