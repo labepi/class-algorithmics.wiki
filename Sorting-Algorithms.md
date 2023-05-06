@@ -11,6 +11,8 @@ Ordenação `bubble-sort()`.
 `6.`$\qquad|\qquad|\qquad|\qquad \text{swap}(v[i], v[i + 1])$  
 `7.`$\qquad|\qquad|\qquad|\qquad \text{swapped} \leftarrow \text{true}$  
 
+![Bubble](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-b.svg)
+
 Ordenação por seleção `selection-sort()`.
 
 `  `$\text{algorithm s}\text{election-sort}(v, n)$  
@@ -20,6 +22,10 @@ Ordenação por seleção `selection-sort()`.
 `4.`$\qquad|\qquad|\qquad \text{if } v[m] > v[j] \text{ then}$  
 `5.`$\qquad|\qquad|\qquad|\qquad m \leftarrow j$  
 `6.`$\qquad|\qquad \text{swap}(v[m], v[i])$
+
+![Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-s.svg)
+
+![Bubble vs Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot.svg)
 
 # Decrease to Conquer
 
