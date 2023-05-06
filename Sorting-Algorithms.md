@@ -61,11 +61,11 @@ Ordenação por seleção `selection-sort()`.
 ` 4.`$\qquad|\qquad \text{if } (q \gt e) \text{ or } ((p \leq m) \text{ and } (v[p] < v[q])) \text{ then}$  
 ` 5.`$\qquad|\qquad|\qquad w[i] \leftarrow v[p]$  
 ` 6.`$\qquad|\qquad|\qquad p \leftarrow p + 1$  
-`   `$\qquad|\qquad \text{else}$  
-` 7.`$\qquad|\qquad|\qquad w[i] \leftarrow v[q]$  
-` 8.`$\qquad|\qquad|\qquad q \leftarrow q + 1$  
-` 9.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ do}$  
-`10.`$\qquad|\qquad v[s + i - 1] \leftarrow w[i]$  
+` 7.`$\qquad|\qquad \text{else}$  
+` 8.`$\qquad|\qquad|\qquad w[i] \leftarrow v[q]$  
+` 9.`$\qquad|\qquad|\qquad q \leftarrow q + 1$  
+`10.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ do}$  
+`11.`$\qquad|\qquad v[s + i - 1] \leftarrow w[i]$  
 
 ## Quick Sort
 
