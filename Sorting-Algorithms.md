@@ -29,33 +29,32 @@ Ordenação por seleção `selection-sort()`.
 
 # Decrease to Conquer
 
-## Inserction Sort
+## Insertion Sort
 
-`  `$\text{algorithm inserction-sort}(v, n)$  
+`  `$\text{algorithm insertion-sort}(v, n)$  
 `1.`$\qquad \text{for } e \text{ from } 2 \text{ to } n \text{ do}$  
 `2.`$\qquad|\qquad i \leftarrow e$  
 `3.`$\qquad|\qquad \text{while } i \gt 1 \text{ and } v[i - 1] \gt v[i] \text{ do}$  
 `4.`$\qquad|\qquad|\qquad \text{swap}(v[i - 1], v[i])$  
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
 
-![Inserction](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-i.svg)
+![Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-i.svg)
 
-![Bubble vs Inserction](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-bi.svg)
+![Bubble vs Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-bi.svg)
 
-![Bubble vs Selection vs Inserction](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot.svg)
+![Bubble vs Selection vs Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot.svg)
 
-## Recursive Inserction Sort 
+## Recursive Insertion Sort 
 
-`  `$\text{algorithm inserction-sort}(v, n, e)$  
+`  `$\text{algorithm insertion-sort}(v, n, e)$  
 `1.`$\qquad \text{if } e \leq n \text{ then}$  
 `2.`$\qquad|\qquad i \leftarrow e$  
 `3.`$\qquad|\qquad \text{while } (i \gt 1) \text{ and } (v[i - 1] \gt v[i]) \text{ do}$  
 `4.`$\qquad|\qquad|\qquad \text{swap}(v[i - 1], v[i])$  
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
-`6.`$\qquad|\qquad \text{inserction-sort}(v, n, e + 1)$  
+`6.`$\qquad|\qquad \text{insertion-sort}(v, n, e + 1)$  
 
-
-![Recursive Inserction](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-ri.svg)
+![Recursive Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-ri.svg)
 
 # Divide to Conquer
 
