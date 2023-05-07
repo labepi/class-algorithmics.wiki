@@ -25,7 +25,7 @@ Ordenação por seleção `selection-sort()`.
 
 ![Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-s.svg)
 
-![Bubble vs Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot.svg)
+![Bubble vs Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-bs.svg)
 
 # Decrease to Conquer
 
@@ -38,6 +38,12 @@ Ordenação por seleção `selection-sort()`.
 `4.`$\qquad|\qquad|\qquad \text{swap}(v[i - 1], v[i])$  
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
 
+![Inserction](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-i.svg)
+
+![Bubble vs Inserction](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-bi.svg)
+
+![Bubble vs Selection vs Inserction](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot.svg)
+
 ## Recursive Inserction Sort 
 
 `  `$\text{algorithm inserction-sort}(v, n, e)$  
@@ -47,6 +53,9 @@ Ordenação por seleção `selection-sort()`.
 `4.`$\qquad|\qquad|\qquad \text{swap}(v[i - 1], v[i])$  
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
 `6.`$\qquad|\qquad \text{inserction-sort}(v, n, e + 1)$  
+
+
+![Recursive Inserction](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-ri.svg)
 
 # Divide to Conquer
 
