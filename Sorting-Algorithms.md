@@ -1,5 +1,12 @@
 # Introduction
 
+A possibilidade de utilizar um conjunto de dados ordenado pode facilitar a resolução de vários problemas na computação.
+Um deles é um problema de busca, que pode facilmente sair de ordem linear $\Theta(n)$ para $\Theta(log_2 n)$ com o algoritmo de busca binária.
+Por essa razão, existem diversos algoritmos de ordenação desenvolvidos por meio da utilização de diferentes técnicas.
+Neste documento, serão apresentados alguns desses algoritmos e as técnicas utilizadas para criá-los.
+
+## Bubble Sort
+
 Ordenação `bubble-sort()`.
 
 `  `$\text{algorithm bubble-sort}(v, n)$  
@@ -12,6 +19,8 @@ Ordenação `bubble-sort()`.
 `7.`$\qquad|\qquad|\qquad|\qquad \text{swapped} \leftarrow \text{true}$  
 
 ![Bubble](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-b.svg)
+
+## Selection Sort
 
 Ordenação por seleção `selection-sort()`.
 
