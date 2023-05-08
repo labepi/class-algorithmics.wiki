@@ -50,11 +50,14 @@ Ordenação por seleção `selection-sort()`.
 `4.`$\qquad|\qquad|\qquad \text{swap}(v[i - 1], v[i])$  
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
 
-![Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-i.svg)
+>![Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-i.svg)  
+> **Figura**: Tempo de execução do Insertion Sort: pior caso e tempo esperado $\Theta(n^2)$, melhor caso $\Theta(n)$.
 
-![Bubble vs Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-bi.svg)
+>![Bubble vs Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-bi.svg)  
+> **Figura**: Comparação entre o Bubble Sort e o Insertion Sort.
 
-![Bubble vs Selection vs Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot.svg)
+>![Bubble vs Selection vs Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot.svg)  
+> **Figura**: Comparação entre o Bubble Sort, Selection Sort e Insertion Sort.
 
 ## Recursive Insertion Sort 
 
@@ -66,7 +69,8 @@ Ordenação por seleção `selection-sort()`.
 `5.`$\qquad|\qquad|\qquad i \leftarrow i - 1$  
 `6.`$\qquad|\qquad \text{insertion-sort}(v, n, e + 1)$  
 
-![Recursive Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-ri.svg)
+>![Recursive Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-ri.svg)  
+> **Figura**: Tempo de execução esperado do Insertion Sort recursivo $\Theta(n^2)$.
 
 # Divide to Conquer
 
