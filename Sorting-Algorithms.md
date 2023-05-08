@@ -102,6 +102,9 @@ Ordenação por seleção `selection-sort()`.
 `6.`$\qquad \text{swap}(v[d + 1], v[e])$  
 `7.`$\qquad \text{return }(d + 1)$  
 
+![Quick](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-q.svg)
+
+![Quick vs Merge](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-qm.svg)
 
 # Space vs Time
 
