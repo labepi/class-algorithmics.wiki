@@ -34,7 +34,7 @@ Ordenação por seleção `selection-sort()`.
 `6.`$\qquad|\qquad \text{swap}(v[m], v[i])$
 
 >![Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-s.svg)  
-> **Figura**: Tempo de execução do Selection Sort $\Theta(n^2)$.
+> **Figura**: Tempo de execução do Selection Sort: $\Theta(n^2)$.
 
 >![Bubble vs Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-bs.svg)  
 > **Figura**: Comparação entre o Bubble Sort e o Selection Sort.
@@ -70,7 +70,7 @@ Ordenação por seleção `selection-sort()`.
 `6.`$\qquad|\qquad \text{insertion-sort}(v, n, e + 1)$  
 
 >![Recursive Insertion](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-ri.svg)  
-> **Figura**: Tempo de execução esperado do Insertion Sort recursivo $\Theta(n^2)$.
+> **Figura**: Tempo de execução esperado do Insertion Sort recursivo: $\Theta(n^2)$.
 
 # Divide to Conquer
 
@@ -97,9 +97,11 @@ Ordenação por seleção `selection-sort()`.
 `10.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ do}$  
 `11.`$\qquad|\qquad v[s + i - 1] \leftarrow w[i]$  
 
-![Merge](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-m.svg)
+> ![Merge](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-m.svg)  
+> **Figura**: Tempo de execução do Merge Sort: $\Theta(n{\log_2 n})$.
 
-![Merge vs Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-ms.svg)
+>![Merge vs Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-ms.svg)  
+> **Figura**: Comparação entre o Merge Sort e o Selection Sort.
 
 ## Quick Sort
 
