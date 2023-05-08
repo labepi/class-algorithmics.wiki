@@ -18,7 +18,8 @@ Ordenação `bubble-sort()`.
 `6.`$\qquad|\qquad|\qquad|\qquad \text{swap}(v[i], v[i + 1])$  
 `7.`$\qquad|\qquad|\qquad|\qquad \text{swapped} \leftarrow \text{true}$  
 
-![Bubble](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-b.svg)
+>![Bubble](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-b.svg)  
+> **Figura**: Tempo de execução do Bubble Sort: pior caso e tempo esperado $\Theta(n^2)$, melhor caso $\Theta(n)$.
 
 ## Selection Sort
 
@@ -32,9 +33,11 @@ Ordenação por seleção `selection-sort()`.
 `5.`$\qquad|\qquad|\qquad|\qquad m \leftarrow j$  
 `6.`$\qquad|\qquad \text{swap}(v[m], v[i])$
 
-![Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-s.svg)
+>![Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-s.svg)  
+> **Figura**: Tempo de execução do Selection Sort $\Theta(n^2)$.
 
-![Bubble vs Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-bs.svg)
+>![Bubble vs Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-bs.svg)  
+> **Figura**: Comparação entre o Bubble Sort e o Selection Sort.
 
 # Decrease to Conquer
 
