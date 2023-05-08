@@ -1,7 +1,7 @@
 # Introduction
 
 A possibilidade de utilizar um conjunto de dados ordenado pode facilitar a resolução de vários problemas na computação.
-Um deles é um problema de busca, que pode facilmente sair de ordem linear $\Theta(n)$ para $\Theta(log_2 n)$ com o algoritmo de busca binária.
+Um deles é um problema de busca, que pode facilmente sair de ordem linear $\Theta(n)$ para $\Theta(\log_2 n)$ com o algoritmo de busca binária.
 Por essa razão, existem diversos algoritmos de ordenação desenvolvidos por meio da utilização de diferentes técnicas.
 Neste documento, serão apresentados alguns desses algoritmos e as técnicas utilizadas para criá-los.
 
