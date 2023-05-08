@@ -108,22 +108,6 @@ Ordenação por seleção `selection-sort()`.
 
 # Space vs Time
 
-## Comparison Counting
-
-`   `$\text{algorithm counting-sort}(v, n)$  
-` 1.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
-` 2.`$\qquad|\qquad c[i] \leftarrow 0$  
-` 3.`$\qquad \text{for } i \text{ from } 1 \text{ to } (n - 1) \text{ do}$  
-` 4.`$\qquad|\qquad \text{for } j \text{ from } (i + 1) \text{ to } n \text{ do}$  
-` 5.`$\qquad|\qquad|\qquad \text{if } v[i] \lt v[j] \text{ then}$  
-` 6.`$\qquad|\qquad|\qquad|\qquad c[j] \leftarrow c[j] + 1$  
-` 7.`$\qquad|\qquad|\qquad \text{else}$  
-` 8.`$\qquad|\qquad|\qquad|\qquad c[i] \leftarrow c[i] + 1$  
-` 9.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
-`10.`$\qquad|\qquad s[c[i] + 1] \leftarrow v[i]$  
-`11.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
-`12.`$\qquad|\qquad v[i] \leftarrow s[i]$  
-
 ## Distribution Counting
 
 `   `$\text{algorithm distribution-sort}(v, n)$  
