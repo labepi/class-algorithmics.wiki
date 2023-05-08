@@ -81,6 +81,10 @@ Ordenação por seleção `selection-sort()`.
 `10.`$\qquad \text{for } i \text{ from } 1 \text{ to } (e - s + 1) \text{ do}$  
 `11.`$\qquad|\qquad v[s + i - 1] \leftarrow w[i]$  
 
+![Merge](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-m.svg)
+
+![Merge vs Selection](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-ms.svg)
+
 ## Quick Sort
 
 `  `$\text{algorithm quick-sort}(v, s, e)$  
