@@ -129,3 +129,5 @@ Ordenação por seleção `selection-sort()`.
 ![Counting](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-c.svg)
 
 ![Counting vs Quick vs Merge](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-cqm.svg)
+
+![Counting Memory](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-cm.svg)
