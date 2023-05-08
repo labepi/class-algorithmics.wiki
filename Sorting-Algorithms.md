@@ -125,3 +125,7 @@ Ordenação por seleção `selection-sort()`.
 `12.`$\qquad|\qquad c[d] \leftarrow c[d] - 1$  
 `13.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
 `14.`$\qquad|\qquad v[i] \leftarrow w[i]$  
+
+![Counting](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-c.svg)
+
+![Counting vs Quick vs Merge](https://raw.githubusercontent.com/jpzm/class-algorithmics/main/sorting/data/plot-cqm.svg)
