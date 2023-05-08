@@ -121,7 +121,7 @@ Ordenação por seleção `selection-sort()`.
 ` 8.`$\qquad|\qquad c[i] \leftarrow c[i] + c[i - 1]$  
 ` 9.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
 `10.`$\qquad|\qquad d \leftarrow v[i] - s + 1$  
-`11.`$\qquad|\qquad s[c[d]] \leftarrow v[i]$  
+`11.`$\qquad|\qquad w[c[d]] \leftarrow v[i]$  
 `12.`$\qquad|\qquad c[d] \leftarrow c[d] - 1$  
 `13.`$\qquad \text{for } i \text{ from } 1 \text{ to } n \text{ do}$  
-`14.`$\qquad|\qquad v[i] \leftarrow s[i]$  
+`14.`$\qquad|\qquad v[i] \leftarrow w[i]$  
