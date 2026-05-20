@@ -19,6 +19,8 @@ Dessa forma, a palavra `void` indica na definição da função denominada `main
 A palavra `return` indica um ponto de término da função.
 No código acima, a função `main()` termina retornando para quem a chamou o valor 0 (zero) armazenado em uma posiçao de memória do tipo `int`.
 
+## Compilation
+
 Antes de ser executado, o código acima precisa ser traduzido para a linguagem de máquina da arquitetura a que se propõe a ser executado.
 Para isso, é necessário o uso de um programa denominado compilador.
 Como ilustrado abaixo.
@@ -39,6 +41,36 @@ term@alg$ gcc code.c -o code
 ```
 
 O uso da opção `-o` indica o nome do arquivo a ser gerado como programa executável.
+Com a utilização do programa `hexdump`, apresenta-se abaixo o conteúdo dos primeiros 32 /bytes/ dos dois arquivos.
+
+```console
+term@alg$ hexdump -C -n 32 code.c
+00000000  69 6e 74 20 6d 61 69 6e  28 76 6f 69 64 29 0a 7b  |int main(void).{|
+00000010  0a 20 20 20 20 72 65 74  75 72 6e 20 30 3b 0a 7d  |.    return 0;.}|
+00000020
+term@alg$ hexdump -C -n 32 code
+00000000  7f 45 4c 46 02 01 01 00  00 00 00 00 00 00 00 00  |.ELF............|
+00000010  03 00 3e 00 01 00 00 00  40 10 00 00 00 00 00 00  |..>.....@.......|
+00000020
+term@alg$
+```
+
+Na saída referente ao arquivo `code.c`, persebe-se o conteúdo na representação ASCII dos bytes apresentados.
+Na saída referente ao arquivo `code`, tem-se a identificação de um cabeçalho ELF (Executable and Linkable Format).
+Trata-se de um formato de descrição de arquivos binários utilizado pelo sistema operacional Linux, para o qual o código fonte foi compilado.
+
+## Execution
+
+```console
+term@alg$ ./code
+term@alg$
+```
+
+```console
+term@alg$ echo $?
+0
+term@alg$
+```
 
 # References
 
