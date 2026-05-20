@@ -27,9 +27,9 @@ Como ilustrado abaixo.
 
 ```mermaid
 flowchart LR
-    X["code.c (fonte)"]
-    Y["gcc (compilador)"]
-    Z["code (programa)"]
+    X["code.c\n(fonte)"]
+    Y["gcc\n(compilador)"]
+    Z["code\n(programa)"]
     X -->|input| Y
     Y -->|output| Z
 ```
@@ -68,10 +68,10 @@ term@alg$
 
 ```mermaid
 flowchart LR
-    X[terminal]
-    Y[system]
-    X -->|"code (binary)"| Y
-    Y -->|"0 (integer)"| X
+    X["Bash\n(terminal)"]
+    Y["Linux\n(sistema operacional)"]
+    X -->|"code (binário)"| Y
+    Y -->|"0 (inteiro)"| X
 ```
 
 ```console
