@@ -19,17 +19,26 @@ Dessa forma, a palavra `void` indica na definição da função denominada `main
 A palavra `return` indica um ponto de término da função.
 No código acima, a função `main()` termina retornando para quem a chamou o valor 0 (zero) armazenado em uma posiçao de memória do tipo `int`.
 
-Como em toda linguagem de programação o código acima precisa ser traduzido para a linguagem de máquina da arquitetura a que se propõe a ser executado.
+Antes de ser executado, o código acima precisa ser traduzido para a linguagem de máquina da arquitetura a que se propõe a ser executado.
+Para isso, é necessário o uso de um programa denominado compilador.
+Como ilustrado abaixo.
 
 ```mermaid
 flowchart LR
-    X[code.c]
-    Y[compiler]
-    Z[a.out]
+    X["code.c (fonte)"]
+    Y["gcc (compilador)"]
+    Z["code (executável)"]
     X -->|input| Y
     Y -->|output| Z
 ```
 
+Assumindo que o código C apresentado é o do arquivo `code.c`, abaixo é apresentado o uso do compilador GCC em um ambiente Linux.
+
+```console
+term@alg$ gcc code.c -o code
+```
+
 # References
 
-[ISO/IEC 9899:1999 - Programming languages - C](https://www.iso.org/standard/29237.html)
+[ISO/IEC 9899:1999 - Programming languages - C](https://www.iso.org/standard/29237.html)  
+[GCC - the GNU Compiler Collection](https://gcc.gnu.org/)
