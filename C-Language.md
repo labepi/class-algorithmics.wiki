@@ -41,7 +41,7 @@ term@alg$ gcc code.c -o code
 ```
 
 O uso da opção `-o` indica o nome do arquivo a ser gerado como programa executável.
-Com a utilização do programa `hexdump`, apresenta-se abaixo o conteúdo dos primeiros 32 /bytes/ dos dois arquivos.
+Com a utilização do programa `hexdump`, apresenta-se abaixo o conteúdo dos primeiros 32 _bytes_ dos dois arquivos.
 
 ```console
 term@alg$ hexdump -C -n 32 code.c
@@ -55,7 +55,7 @@ term@alg$ hexdump -C -n 32 code
 term@alg$
 ```
 
-Na saída referente ao arquivo `code.c`, persebe-se o conteúdo na representação ASCII dos bytes apresentados.
+Na saída referente ao arquivo `code.c`, persebe-se o conteúdo na representação ASCII dos _bytes_ apresentados.
 Na saída referente ao arquivo `code`, tem-se a identificação de um cabeçalho ELF (Executable and Linkable Format).
 Trata-se de um formato de descrição de arquivos binários utilizado pelo sistema operacional Linux, para o qual o código fonte foi compilado.
 
@@ -75,4 +75,5 @@ term@alg$
 # References
 
 [ISO/IEC 9899:1999 - Programming languages - C](https://www.iso.org/standard/29237.html)  
-[GCC - the GNU Compiler Collection](https://gcc.gnu.org/)
+[GCC - the GNU Compiler Collection](https://gcc.gnu.org/)  
+[ASCII Table](https://en.wikipedia.org/wiki/ASCII)
