@@ -66,6 +66,14 @@ term@alg$ ./code
 term@alg$
 ```
 
+```mermaid
+flowchart LR
+    X[terminal]
+    Y[system]
+    X -->|"code (binary)"| Y
+    Y -->|"0 (integer)"| X
+```
+
 ```console
 term@alg$ echo $?
 0
