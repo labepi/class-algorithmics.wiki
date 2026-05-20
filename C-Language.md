@@ -27,7 +27,7 @@ Como ilustrado abaixo.
 flowchart LR
     X["code.c (fonte)"]
     Y["gcc (compilador)"]
-    Z["code (executável)"]
+    Z["code (programa)"]
     X -->|input| Y
     Y -->|output| Z
 ```
@@ -37,6 +37,8 @@ Assumindo que o código C apresentado é o do arquivo `code.c`, abaixo é aprese
 ```console
 term@alg$ gcc code.c -o code
 ```
+
+O uso da opção `-o` indica o nome do arquivo a ser gerado como programa executável.
 
 # References
 
