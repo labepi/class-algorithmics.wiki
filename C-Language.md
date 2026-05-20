@@ -21,6 +21,15 @@ No código acima, a função `main()` termina retornando para quem a chamou o va
 
 Como em toda linguagem de programação o código acima precisa ser traduzido para a linguagem de máquina da arquitetura a que se propõe a ser executado.
 
+```mermaid
+flowchart LR
+    X[code.c]
+    Y[compiler]
+    Z[a.out]
+    X -->|input| Y
+    Y -->|output| Z
+```
+
 # References
 
 [ISO/IEC 9899:1999 - Programming languages - C](https://www.iso.org/standard/29237.html)
