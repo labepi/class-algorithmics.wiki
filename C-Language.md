@@ -57,14 +57,20 @@ term@alg$
 
 Na saída referente ao arquivo `code.c`, persebe-se o conteúdo na representação ASCII dos _bytes_ apresentados.
 Na saída referente ao arquivo `code`, tem-se a identificação de um cabeçalho ELF (Executable and Linkable Format).
-Trata-se de um formato de descrição de arquivos binários utilizado pelo sistema operacional Linux, para o qual o código fonte foi compilado.
+Trata-se de um formato de descrição de arquivos binários (código objeto) utilizado pelo sistema operacional Linux, para o qual o código fonte foi compilado.
 
 ## Execution
+
+Após o processo de tradução do código fonte em código objeto, é possível executar o programa digitando o caminho do arquivo.
+Utilizando o diretório especial `.` do terminal (caminho do diretório corrente), é possível executar o programa com o comando `./code`.
 
 ```console
 term@alg$ ./code
 term@alg$
 ```
+
+Como nosso programa não produz texto para a saída padrão, o programa é executado pelo sistema operacioal, termina com retorno 0 (zero) e o _prompt_ do terminal é disponibilizado ao usuário novamente.
+Esse processo pode ser ilustrado pelo diagrama a seguir.
 
 ```mermaid
 flowchart LR
@@ -74,11 +80,16 @@ flowchart LR
     Y -->|"0 (inteiro)"| X
 ```
 
+O terminal aramazena o retorno do programa em uma variável de ambiente denominada `$?`.
+É possível verificar o valor de retorno do último programa executado utilizando o programa `echo`.
+
 ```console
 term@alg$ echo $?
 0
 term@alg$
 ```
+
+No trecho acima é possível verificar que o valor da variável de ambiente `$?` é 0 (zero), como esperado.
 
 # References
 
