@@ -91,8 +91,101 @@ term@alg$
 
 No trecho acima é possível verificar que o valor da variável de ambiente `$?` é 0 (zero), como esperado.
 
+# Language
+
+A linguagem C geralmente possui mais de uma forma realizar desvio de fluxo de execução e laço de repetição.
+Aqui, serão descritos o condicional `if` e o laço `while`.
+
+## Conditional
+
+Na linguagem C, o valor 0 (zero) é considerado como falso em testes condicionais.
+Qualquer coisa diferente de 0 (zero) é considerada verdadeira.
+
+```mermaid
+flowchart LR
+    c{c não é 0?}
+    A --> c
+    c -->|sim| B
+    c -->|não| C
+    B --> D
+    C --> D
+```
+
+```c
+// [A]
+if (c)
+{
+    // [B]
+}
+else
+{
+    // [C]
+}
+// [D]
+```
+
+## Loop
+
+```mermaid
+flowchart LR
+    c{c não é 0?}
+    A --> c
+    c -->|sim| B
+    c -->|não| C
+    B --> c
+```
+
+```c
+// [A]
+while (c)
+{
+    // [B]
+}
+// [C]
+```
+
+## Types
+
+  - `int`: tipo básico de inteiro com sinal (capaz de representar o intervalo [−32767, +32767]).
+  - `float`: tipo básico de real com sinal (capaz de representar em módulo o intervalo [1.175494e-38, 3.402823e+38]).
+  - `char`: inteiro usado para representação de caracteres (capaz de representar a tabela ASCII).
+
+```mermaid
+flowchart TB
+  subgraph point["struct point"]
+    c["float x;\nfloat y;"]
+  end
+```
+
+```c
+struct point
+{
+    float x;
+    float y;
+};
+```
+
+```mermaid
+flowchart TB
+  subgraph circle["struct circle"]
+    subgraph point["struct point origin;"]
+      p["float x;\nfloat y;"]
+    end
+    c["float radius;"]
+  end
+```
+
+```c
+struct circle
+{
+    struct point origin;
+    float radius;
+};
+```
+
 # References
 
 [ISO/IEC 9899:1999 - Programming languages - C](https://www.iso.org/standard/29237.html)  
 [GCC - the GNU Compiler Collection](https://gcc.gnu.org/)  
-[ASCII Table](https://en.wikipedia.org/wiki/ASCII)
+[ASCII Table](https://en.wikipedia.org/wiki/ASCII)  
+[C Data Types](https://en.wikipedia.org/wiki/C_data_types)
