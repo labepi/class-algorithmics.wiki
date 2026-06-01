@@ -150,6 +150,8 @@ while (c)
   - `float`: tipo básico de real com sinal (capaz de representar em módulo o intervalo [1.175494e-38, 3.402823e+38]).
   - `char`: inteiro usado para representação de caracteres (capaz de representar a tabela ASCII).
 
+### Struct (composition)
+
 ```mermaid
 flowchart TB
   subgraph point["struct point"]
@@ -181,6 +183,47 @@ struct circle
     struct point origin;
     float radius;
 };
+```
+
+### Address (pointer)
+
+É possível utilizar o qualificador de tipo `*` para dizer que uma variável guarda o endereço de uma variável que armazena aquele tipo.
+Por exemplo, considere o código abaixo.
+
+```c
+int main()
+{
+    int a;
+    int *p;
+
+    a = 42;
+    p = &a;
+    printf("%p\n", p);
+    printf("%d\n", *p);
+    *p = 21;
+    printf("%d\n", a);
+
+    return 0;
+}
+```
+
+No arquivo `pointer.c` acima, é declarada uma variável `a` do tipo `int`.
+Em seguida, é declarada uma variável `p` do tipo `int *`.
+A variável `p` deve armazenar o endereço de uma variável de tipo `int`.
+Após a declaração de `p`, é armazenado o valor 42 em `a` e é armazenado em `p` o endereço da variável `a` utilizando o operador de endereço `&`.
+Na chamada `printf()` logo após, é utiliza-se `%p` para imprimir na saída padrão o valor armazenado em `p`.
+Na chamada `printf()` seguinte, utiliza-se o operador conteúdo `*` para recuperar o valor armazenado na posição de memória contida na variável `p` e imprimi-lo na saída padrão (deve-se notar a utilização de `%d` dessa vez, uma vez que o conteúdo da posição de memória armazeda em `p` é do tipo `int`).
+Em seguida, o valor contido na variável `a` é alterado de forma indireta pela expressão `*p = 21;`.
+Essa instrução faz com que se armazene o valor 21 como conteúdo da posição de memória armazenada em `p`.
+Para verificar a alteração, utiliza-se uma última vez a função `printf()` para imprimir na saída padrão o valor contido na variável `a`.
+Veja a saída do programa abaixo.
+
+```console
+term@alg$ cc -Wall pointer.c -o pointer
+term@alg$ ./pointer
+0x7ffd24143ea4
+42
+21
 ```
 
 # References
