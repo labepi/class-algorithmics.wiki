@@ -226,6 +226,22 @@ term@alg$ ./pointer
 21
 ```
 
+## Functions
+
+```console
+term@alg$ echo one two three
+one two three
+```
+
+```c
+int main(int argc, char *argv[])
+{
+    printf("%d %p\n", argc, argv);
+
+    return 0;
+}
+```
+
 # References
 
 [ISO/IEC 9899:1999 - Programming languages - C](https://www.iso.org/standard/29237.html)  
